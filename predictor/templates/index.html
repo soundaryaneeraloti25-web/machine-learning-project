@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Price Forecast</title>
+    {% load static %}
+    {% load predictor_extras %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Gold Price Forecasting</h1>
+            <p>Predicting the future of Gold using Machine Learning</p>
+        </header>
+
+        <section class="prediction-section">
+            <div class="form-container">
+                <h2>Enter Market Parameters</h2>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="grid-inputs">
+                        {% for col in columns %}
+                        <div class="input-group">
+                            <label for="{{ col }}">{{ col|title }}</label>
+                            <input type="number" step="any" name="{{ col }}" id="{{ col }}" required 
+                                   value="{{ input_values|get_item:col|default:'' }}">
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button type="submit" class="predict-btn">Predict Price</button>
+                </form>
+            </div>
+
+            <div class="result-container">
+                {% if prediction %}
+                <div class="prediction-card">
+                    <h3>Predicted Gold Close Price</h3>
+                    <div class="price-display">${{ prediction|floatformat:2 }}</div>
+                </div>
+                {% else %}
+                <div class="prediction-card placeholder">
+                    <h3>Prediction Result</h3>
+                    <p>Enter values and submit to see the forecast.</p>
+                </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="visualization-section">
+            <h2>Model Insights</h2>
+            <div class="plots-grid">
+                <div class="plot-card">
+                    <h3>Correlation Heatmap</h3>
+                    <img src="{% static 'images/heatmap.png' %}" alt="Correlation Heatmap">
+                </div>
+                <div class="plot-card">
+                    <h3>Actual vs Predicted</h3>
+                    <img src="{% static 'images/prediction_plot.png' %}" alt="Actual vs Predicted">
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
